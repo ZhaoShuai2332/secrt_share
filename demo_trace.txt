@@ -1,0 +1,57 @@
+========== Demo Case ==========
+a_bits        = [0, 1, 1, 1]
+x_bits        = [0, 1, 0, 1]
+a1, a2        = 1, 3
+x1, x2        = 1, 1
+a1*x1 + a2*x2 = 4
+expected      = 1
+secure_z      = 1
+result        = PASS
+
+========== Trace: Layer 2 Gate 0 ==========
+Gate type           : AND([x],[y])
+Wire1 index         : 0
+Wire2 index         : 1
+
+--- Plaintext (reference) ---
+wire1_plain  (= x_A XOR x_B)  = 0
+wire2_plain  (= y_A XOR y_B)  = 0
+expected gate output           = 0
+
+--- Input shares ---
+Alice's share of wire1  x_A = 1
+Bob's   share of wire1  x_B = 1
+Alice's share of wire2  y_A = 1
+Bob's   share of wire2  y_B = 1
+
+--- Beaver triple #10 ---
+u   = 0     v   = 0     w (= u·v) = 0
+u_A = 1   u_B = 1   (u_A XOR u_B = 0)
+v_A = 1   v_B = 1   (v_A XOR v_B = 0)
+w_A = 1   w_B = 1   (w_A XOR w_B = 0)
+
+--- AND([x],[y]) sub-protocol ---
+Alice -> Bob : ANDS[i] = (x_A XOR u_A, y_A XOR v_A, q)
+             = (0, 0, 10)
+Bob computes : [d]_B = x_B XOR u_B = 0
+               [e]_B = y_B XOR v_B = 0
+Open([d])    : d = 0 XOR 0 = 0   (== x XOR u = 0)
+Open([e])    : e = 0 XOR 0 = 0   (== y XOR v = 0)
+Bob's   z_B = w_B XOR (e·x_B) XOR (d·y_B) XOR (e·d) = 1
+Alice's z_A = w_A XOR (e·x_A) XOR (d·y_A)           = 1
+
+--- Verification ---
+Secure gate output  z_A XOR z_B = 0
+Plain expected output           = 0
+=>  z_A XOR z_B == expected ?   True
+
+--- All consistency checks ---
+  [PASS] x_A XOR x_B == wire1_plain
+  [PASS] y_A XOR y_B == wire2_plain
+  [PASS] u_A XOR u_B == u
+  [PASS] v_A XOR v_B == v
+  [PASS] w_A XOR w_B == w
+  [PASS] w == u AND v
+  [PASS] d == x XOR u
+  [PASS] e == y XOR v
+  [PASS] z_A XOR z_B == x AND y

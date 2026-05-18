@@ -1,0 +1,30 @@
+========== Experiment 5: Secret Sharing - Summary ==========
+
+Seed                       : 7
+Random trials              : 0
+Trace target gate          : layer=2, gate=0
+
+--- A. Fixed demo case ---
+a_bits = [0, 1, 1, 1], x_bits = [0, 1, 0, 1]
+(a1,a2,x1,x2) = (1,3,1,1),  a1*x1+a2*x2 = 4
+expected = 1,  secure_z = 1,  result = PASS
+
+--- B. Random experiments ---
+0 / 0 passed
+
+--- C. Exhaustive 256 experiments ---
+total = 256, passed = 256, failed = 0
+
+--- D. Gate-level trace verification (Layer 2 Gate 0) ---
+all gate-trace checks passed: True
+  [PASS] x_A XOR x_B == wire1_plain
+  [PASS] y_A XOR y_B == wire2_plain
+  [PASS] u_A XOR u_B == u
+  [PASS] v_A XOR v_B == v
+  [PASS] w_A XOR w_B == w
+  [PASS] w == u AND v
+  [PASS] d == x XOR u
+  [PASS] e == y XOR v
+  [PASS] z_A XOR z_B == x AND y
+
+OVERALL: ALL PASS — secure outputs match plaintext on every input
